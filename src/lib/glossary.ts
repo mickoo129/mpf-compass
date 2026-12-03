@@ -31,7 +31,7 @@ export const GLOSSARY: Record<TermKey, { zh: string; en: string; bodyZh: string;
   dis: {
     zh: "預設投資策略（DIS）",
     en: "Default Investment Strategy (DIS)",
-    bodyZh: "沒有選基金的成員會自動用的策略。50 歲前全部放核心累積基金，50 至 64 歲逐年轉去65歲後基金。兩隻基金的管理費上限是每年 0.75%，經常性開支上限 0.2%。",
+    bodyZh: "沒有選基金的成員會自動用的策略。50 歲前全部放核心累積基金；50 至 64 歲每年轉約 6.7% 去65歲後基金（例如 55 歲約六成核心累積、四成65歲後基金；60 歲約兩成七、七成三）；64 歲起全部放65歲後基金。只有交由預設投資策略的部分，受託人才會自動調整。兩隻基金的管理費上限是每年 0.75%，經常性開支上限 0.2%。",
     bodyEn: "The default for members who do not choose. Core Accumulation until 50, then gradually Age 65 Plus. Fees are capped by law.",
   },
   caf: {

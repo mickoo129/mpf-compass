@@ -215,7 +215,7 @@ function RecommendPage() {
     <div>
       <PageTitle
         kicker={zh ? "智選配置" : "Goal-based mix"}
-        title={zh ? "按你的年齡和風險取向，計好全部。" : "A mix for your age and risk appetite."}
+        title={zh ? "按你的年齡和目標，計出參考配置。" : "A mix for your age and risk appetite."}
         subtitle={zh ? "結果在下面。想改年齡、目標或計劃就按「修改條件」，改完按「看結果」回到上方。研究用途，並非投資建議。" : "Results below; tap Edit to change inputs. Research only, not advice."}
       />
       {/* 列印版：一行說清楚客人情況（不印輸入欄） */}
@@ -261,7 +261,7 @@ function RecommendPage() {
               <Field label={zh ? "年齡" : "Age"}>
                 <div className="flex items-center gap-3">
                   <Slider min={18} max={64} value={[profile.age]} onValueChange={([v]) => setProfile({ age: v ?? 35 })} />
-                  <IntField value={profile.age} min={18} max={64} onCommit={(n) => setProfile({ age: n })} aria-label={zh ? "年齡" : "Age"} className="h-9 w-14 shrink-0 px-2 text-center" />
+                  <IntField value={profile.age} min={18} max={64} onCommit={(n) => setProfile({ age: n })} aria-label={zh ? "年齡" : "Age"} wrapClassName="shrink-0" className="h-9 w-14 px-2 text-center" />
                 </div>
               </Field>
               <Field label={zh ? "預計退休年齡" : "Retire age"}>
@@ -278,7 +278,8 @@ function RecommendPage() {
                     max={70}
                     onCommit={(n) => setProfile({ retireAge: n })}
                     aria-label={zh ? "預計退休年齡" : "Retire age"}
-                    className="h-9 w-14 shrink-0 px-2 text-center"
+                    wrapClassName="shrink-0"
+                    className="h-9 w-14 px-2 text-center"
                   />
                 </div>
               </Field>
@@ -349,6 +350,19 @@ function RecommendPage() {
 
           <Card>
             <h2 className="mb-3 font-display text-lg">{zh ? "目標" : "Goal"}</h2>
+            {profile.age >= 50 ? (
+              <div className="mb-3 rounded-lg bg-tint-sky px-3 py-2.5 text-sm leading-relaxed">
+                <p className="font-medium">{zh ? "就快退休？" : "Retiring soon?"}</p>
+                <p className="text-muted">
+                  {zh
+                    ? "想穩陣一點，可以選「保本為先」；想跟積金局的做法由 50 歲起逐年減股票，可以選「跟隨預設策略」。"
+                    : "For less risk pick Preserve; to follow MPFA's yearly de-risking from 50, pick Default (DIS)."}{" "}
+                  <Link to="/glossary" hash="dis" className="text-[#00753E] underline underline-offset-2">
+                    {zh ? "預設投資策略是甚麼？" : "What is DIS?"}
+                  </Link>
+                </p>
+              </div>
+            ) : null}
             <div className="grid gap-2">
               {GOALS.map((g) => (
                 <button
@@ -711,7 +725,7 @@ function RecommendPage() {
             </summary>
             <div className="mt-4 space-y-5">
       <div>
-        <h2 className="mb-1 font-display text-lg">{zh ? "個配置點來" : "Where the mix comes from"}</h2>
+        <h2 className="mb-1 font-display text-lg">{zh ? "配置如何得出" : "Where the mix comes from"}</h2>
         <p className="mb-3 text-sm text-muted">
           {zh
             ? "這個不是積金局或受託人的官方建議，亦不代表一定賺錢。配置是按一套固定規則計算出來：先看你的目標，再用積金局的長線數字，最後用最新指數避免高追。"

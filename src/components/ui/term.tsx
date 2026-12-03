@@ -16,7 +16,7 @@ export function Term({ k, children, className }: { k: TermKey; children?: React.
       {children ?? (zh ? t.zh : t.en)}
       <Popover.Root>
         <Popover.Trigger
-          className="inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-current text-[0.65rem] leading-none font-semibold opacity-60 hover:opacity-100"
+          className="inline-flex size-4 shrink-0 print:hidden items-center justify-center rounded-full border border-current text-[0.65rem] leading-none font-semibold opacity-60 hover:opacity-100"
           aria-label={zh ? `${t.zh}是甚麼？` : `What is ${t.en}?`}
           onClick={(e) => e.stopPropagation()}
         >
@@ -31,7 +31,7 @@ export function Term({ k, children, className }: { k: TermKey; children?: React.
           >
             <p className="mb-1 font-medium">{zh ? t.zh : t.en}</p>
             <p className="text-white/85">{zh ? t.bodyZh : t.bodyEn}</p>
-            <Link to="/glossary" className="mt-2 inline-block text-xs text-accent underline-offset-2 hover:underline">
+            <Link to="/glossary" hash={k} className="mt-2 inline-block text-xs text-accent underline-offset-2 hover:underline">
               {zh ? "全部詞彙" : "All terms"}
             </Link>
             <Popover.Arrow className="fill-ink" />

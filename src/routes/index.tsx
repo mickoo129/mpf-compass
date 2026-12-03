@@ -116,7 +116,7 @@ function Home() {
             to="/recommend"
             icon={<Sparkles className="size-5" />}
             title={zh ? "智選配置" : "Goal-based mix"}
-            sub={zh ? "按年齡和風險取向計好全部" : "By age and risk appetite"}
+            sub={zh ? "按年齡和目標計出參考配置" : "By age and risk appetite"}
             tint="bg-[var(--mk-cat-2-soft)]"
           />
           <EntryCard
@@ -134,6 +134,17 @@ function Home() {
             tint="bg-[var(--mk-cat-4-soft)]"
           />
         </div>
+        <p className="mt-3 text-sm text-muted">
+          {zh ? "就快退休？" : "Retiring soon? "}
+          <Link to="/glossary" hash="dis" className="text-[#00753E] underline underline-offset-2">
+            {zh ? "看看預設投資策略怎樣由 50 歲起逐年減低風險" : "See how the Default Investment Strategy lowers risk from 50"}
+          </Link>
+          {zh ? "，或者在" : ", or try "}
+          <Link to="/recommend" className="text-[#00753E] underline underline-offset-2">
+            {zh ? "智選配置" : "Goal-based mix"}
+          </Link>
+          {zh ? "選「保本為先」或「跟隨預設策略」。" : " with “Preserve” or “Default (DIS)”."}
+        </p>
         <p className="mt-3 text-xs text-canvas-muted">
           {zh
             ? `資產合共 ${fmtAum(totalAum, zh)} · 基金回報、收費來自積金局 · 指數來自 Yahoo Finance`

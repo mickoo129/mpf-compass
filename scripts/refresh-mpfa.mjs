@@ -358,8 +358,9 @@ async function main() {
   writeFileSync(I18N_PATH, i18n);
 
   let returns = readFileSync(RETURNS_PATH, "utf8");
-  returns = returns.replace(/截至 \d{4}-\d{2}-\d{2}/g, `截至 ${asOf}`);
-  returns = returns.replace(/as of \d{4}-\d{2}-\d{2}/g, `as of ${asOf}`);
+  // 只改第一個「截至」日期（積金局截數日）；「2023–25」嗰句寫死 2025 年 12 月 31 日，唔好俾佢改走
+  returns = returns.replace(/截至 \d{4}-\d{2}-\d{2}/, `截至 ${asOf}`);
+  returns = returns.replace(/as of \d{4}-\d{2}-\d{2}/, `as of ${asOf}`);
   writeFileSync(RETURNS_PATH, returns);
 }
 

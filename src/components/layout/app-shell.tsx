@@ -32,6 +32,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // 手機上導覽左右捲動：轉頁時將選中嗰粒捲入畫面中間（只郁橫向，唔會捲成頁）
   // 手機唔支援列印（iPhone 主畫面 app 模式、app 內置瀏覽器）時，撳列印改為顯示提示
   useEffect(() => installPrintGuard(), []);
+  // 頁頭高度會因闊度變（≤1279px 分頁落第二行），量返實際高度俾鎖頂嘅橫條用
+  const headRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const head = headRef.current;
+    const page = pageRef.current;
+    if (!head || !page || typeof ResizeObserver === "undefined") return;
+    const set = () => page.style.setProperty("--mk-head-h", `${Math.round(head.getBoundingClientRect().height)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(head);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const box = navRef.current;
@@ -104,8 +117,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="mk-page flex min-h-dvh flex-col" style={pageVars}>
-      <header className="mk-header">
+    <div ref={pageRef} className="mk-page flex min-h-dvh flex-col" style={pageVars}>
+      <header ref={headRef} className="mk-header">
         <div className="mk-wrap mk-bar">
           <Link to="/" className="mk-title" aria-label={locale === "zh" ? "返回首頁" : "Home"}>
             <img className="mk-logo" src="/favicon.svg" alt="" width={32} height={32} />
