@@ -36,6 +36,18 @@ const SLEEVE_PRIOR: Record<string, number> = {
 };
 
 /** Long-run planning assumption (% a year) for the fund's asset class. */
+/** 人民幣資產為主嘅基金（有匯率上落），唔適合做「保本為先」嘅主力 */
+export function isRmbFund(f: Fund): boolean {
+  return /\bRMB\b|Renminbi/i.test(f.nameEn) || f.nameZh.includes("人民幣");
+}
+
+/** 預設投資策略官方比例：核心累積基金佔幾多（0–1）。50 歲前 100%；50–63 歲 (64−年齡)/15；64 歲起 0。 */
+export function disCafShare(age: number): number {
+  if (age < 50) return 1;
+  if (age >= 64) return 0;
+  return (64 - age) / 15;
+}
+
 export function sleevePrior(fund: Fund): number {
   return SLEEVE_PRIOR[fund.sleeve] ?? 5.5;
 }
@@ -260,7 +272,7 @@ function pickHoldings(top: ScoredFund[], n: number, profile: Profile): ScoredFun
     const a65 = top.find((s) => s.fund.isA65 && (!caf || sameMemberClass(caf.fund, s.fund)));
     const dis: ScoredFund[] = [];
     if (n === 1) {
-      const one = years > 10 ? caf ?? a65 : a65 ?? caf;
+      const one = disCafShare(profile.age) >= 0.5 ? caf ?? a65 : a65 ?? caf;
       if (one) dis.push(one);
     } else {
       if (caf) dis.push(caf);
@@ -315,6 +327,10 @@ function pickHoldings(top: ScoredFund[], n: number, profile: Profile): ScoredFun
       take(s);
     }
   }
+
+  // 過去 5 年年化負數嘅配搭基金排最尾，攞最細比重
+  const weak = (s: ScoredFund) => (s.fund.ret5y != null && s.fund.ret5y < 0 ? 1 : 0);
+  if (out.length > 2) out.splice(1, out.length - 1, ...out.slice(1).sort((a, b) => weak(a) - weak(b)));
 
   // Keep the whole mix inside the goal's risk budget: swap the riskiest satellite
   // for the next allowed, lower-risk candidate until the weighted risk fits.
@@ -382,6 +398,8 @@ function pickCore(top: ScoredFund[], profile: Profile): ScoredFund | undefined {
   const sleeves = years < 3 ? CORE_SLEEVES.preserve.short : CORE_SLEEVES[profile.goal][years >= 10 ? "long" : "short"];
   const eligible = top.filter((s) => {
     if (!sleeves.includes(s.fund.sleeve)) return false;
+    // 保本嘅主力唔揀人民幣貨幣／債券基金：港元計會有匯率上落
+    if ((profile.goal === "preserve" || years < 3) && isRmbFund(s.fund)) return false;
     // A low-fee core must actually be cheap: DIS or an index tracker.
     if (profile.goal === "lowfee" && years >= 3) return s.fund.isDis || s.fund.isTracker;
     return true;
@@ -397,6 +415,7 @@ function satelliteAllowed(fund: Fund, profile: Profile): boolean {
   const cashLike = fund.category === "money" || fund.category === "guaranteed" || fund.isConservative;
   switch (profile.goal) {
     case "preserve":
+      if (isRmbFund(fund)) return false;
       return cashLike || fund.category === "bond" || fund.isA65 || fund.isCaf || fund.sleeve === "mixed-conservative" || fund.sleeve === "mixed-balanced";
     case "growth":
       return fund.category === "equity" || fund.category === "mixed";
@@ -409,7 +428,23 @@ function satelliteAllowed(fund: Fund, profile: Profile): boolean {
   }
 }
 
-function holdingReason(s: ScoredFund, i: number, _n: number, profile: Profile): { zh: string; en: string } {
+function holdingReason(s: ScoredFund, i: number, n: number, profile: Profile): { zh: string; en: string } {
+  const base = holdingReasonBase(s, i, n, profile);
+  const f = s.fund;
+  let zh = base.zh;
+  let en = base.en;
+  if (isRmbFund(f)) {
+    zh += "以人民幣資產為主，以港元計會有匯率上落。";
+    en += " Mainly RMB assets, so HKD value moves with the exchange rate.";
+  }
+  if (i > 0 && f.ret5y != null && f.ret5y < 0) {
+    zh += `過去 5 年年化 ${f.ret5y.toFixed(1)}%，表現較弱，所以比重最少；作用是分散地區，不是追近期表現。`;
+    en += ` 5-year annualized ${f.ret5y.toFixed(1)}%, so it gets the smallest weight; it is there to spread risk, not to chase returns.`;
+  }
+  return { zh, en };
+}
+
+function holdingReasonBase(s: ScoredFund, i: number, _n: number, profile: Profile): { zh: string; en: string } {
   const f = s.fund;
   const goalZh = GOAL_COPY[profile.goal].zh;
   const region = fundRegion(f);
@@ -427,6 +462,9 @@ function holdingReason(s: ScoredFund, i: number, _n: number, profile: Profile): 
   }
   if (f.category === "equity") {
     return { zh: `分散：加入${REGION_LABEL[region].zh}股票${f.isTracker ? "（指數基金，收費較低）" : ""}。`, en: `Diversifier: adds ${REGION_LABEL[region].en} equity.` };
+  }
+  if (f.category === "guaranteed") {
+    return { zh: "防守：保證基金，符合條件（例如持有到指定年期）才有保證，收費一般較高。", en: "Defensive: guaranteed fund; the guarantee has conditions and fees are usually higher." };
   }
   return { zh: "配搭：另一隻混合資產基金，分散基金經理及比例。", en: "Adds a second mixed fund for manager diversification." };
 }
@@ -473,9 +511,14 @@ export function buildAllocation(profile: Profile, top: ScoredFund[]): Allocation
   if (!holdings.length) return [];
 
   if (profile.goal === "dis" && holdings.length === 2 && holdings[0]?.fund.isCaf && holdings[1]?.fund.isA65) {
-    const cafW = years >= 15 ? 0.8 : years >= 5 ? 0.55 : 0.2;
+    // 跟積金局「預設投資策略」官方減風險表：50 歲前全部核心累積，50–64 歲每年轉約 6.67% 去 65 歲後基金
+    const cafW = disCafShare(profile.age);
+    if (cafW >= 1) return [{ fund: holdings[0].fund, weight: 1, reasonZh: holdingReason(holdings[0], 0, 1, profile).zh, reasonEn: holdingReason(holdings[0], 0, 1, profile).en }];
+    if (cafW <= 0) return [{ fund: holdings[1].fund, weight: 1, reasonZh: holdingReason(holdings[1], 0, 1, profile).zh, reasonEn: holdingReason(holdings[1], 0, 1, profile).en }];
+    const pct = Math.round(cafW * 100);
+    const officialZh = `按積金局預設投資策略，${profile.age} 歲大約 ${pct}% 核心累積、${100 - pct}% 65歲後基金，之後每年再轉約 6.7% 去 65歲後基金（選擇「預設投資策略」本身才會由受託人自動調整，自己揀這兩隻基金就要自己調）。`;
     return normalize([
-      { fund: holdings[0].fund, weight: cafW, reasonZh: holdingReason(holdings[0], 0, 2, profile).zh, reasonEn: holdingReason(holdings[0], 0, 2, profile).en },
+      { fund: holdings[0].fund, weight: cafW, reasonZh: holdingReason(holdings[0], 0, 2, profile).zh + officialZh, reasonEn: holdingReason(holdings[0], 0, 2, profile).en },
       { fund: holdings[1].fund, weight: 1 - cafW, reasonZh: holdingReason(holdings[1], 1, 2, profile).zh, reasonEn: holdingReason(holdings[1], 1, 2, profile).en },
     ]);
   }
