@@ -468,7 +468,7 @@ function CheckupPage() {
                   </div>
                 </div>
                 <div className="mk-kpis mt-3">
-                  <div className="mk-kpi hero">
+                  <div className="mk-kpi">
                     <div className="mk-kpi-t">✅ {zh ? "檢查項目良好" : "Checks OK"}</div>
                     <div className="mk-kpi-v">
                       {result.items.filter((i) => i.light === "good").length}
