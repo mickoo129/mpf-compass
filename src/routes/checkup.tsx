@@ -83,11 +83,13 @@ function toPctRows(rows: Row[], fromAmounts: boolean): Row[] {
   return rows.map((r, i) => ({ ...r, pct: out[i] ?? 0 }));
 }
 
-const LIGHT: Record<Light, { zh: string; en: string; cls: string; dot: string }> = {
-  good: { zh: "良好", en: "OK", cls: "bg-tint-mint", dot: "bg-up" },
-  watch: { zh: "留意", en: "Watch", cls: "bg-tint-sand", dot: "bg-warn" },
-  act: { zh: "值得檢討", en: "Review", cls: "bg-[#FDECEC]", dot: "bg-down" },
+const LIGHT: Record<Light, { zh: string; en: string; cls: string; dot: string; pill: string }> = {
+  good: { zh: "良好", en: "OK", cls: "bg-tint-mint", dot: "bg-up", pill: "ok" },
+  watch: { zh: "留意", en: "Watch", cls: "bg-tint-sand", dot: "bg-warn", pill: "warn" },
+  act: { zh: "值得檢討", en: "Review", cls: "bg-[#FDECEC]", dot: "bg-down", pill: "bad" },
 };
+/* 重點表達（MKPA 標準）：每項檢查標題前面嘅 emoji */
+const ITEM_EMO: Record<string, string> = { fee: "💸", risk: "⚖️", spread: "🌏", laggards: "🐢", cash: "💵" };
 
 function CheckupPage() {
   const locale = useAppStore((s) => s.locale);
@@ -457,7 +459,7 @@ function CheckupPage() {
               <Card>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-xl">{zh ? "檢查結果" : "Results"}</h2>
+                    <h2 className="font-display text-xl">🔍 {zh ? "檢查結果" : "Results"}</h2>
                     <p className="text-xs text-muted">
                       {zh
                         ? `${result.items.filter((i) => i.light === "good").length} 項良好、${result.items.filter((i) => i.light === "watch").length} 項留意、${result.items.filter((i) => i.light === "act").length} 項值得檢討`
@@ -465,10 +467,22 @@ function CheckupPage() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                  <Stat label={<Term k="fer">{zh ? "平均開支比率" : "Avg FER"}</Term>} value={result.fer != null ? `${result.fer.toFixed(2)}%` : "—"} />
-                  <Stat label={<Term k="risk">{zh ? "平均風險級別" : "Avg risk"}</Term>} value={result.riskClass != null ? result.riskClass.toFixed(1) : "—"} />
-                  <Stat label={zh ? "股票比重（估計）" : "Equity (est.)"} value={`${Math.round(result.equityShare * 100)}%`} />
+                <div className="mk-kpis mt-3">
+                  <div className="mk-kpi hero">
+                    <div className="mk-kpi-t">✅ {zh ? "檢查項目良好" : "Checks OK"}</div>
+                    <div className="mk-kpi-v">
+                      {result.items.filter((i) => i.light === "good").length}
+                      <small>/ {result.items.length}</small>
+                    </div>
+                    <div className="mk-kpi-s">
+                      {zh
+                        ? `${result.items.filter((i) => i.light !== "good").length} 項要留意`
+                        : `${result.items.filter((i) => i.light !== "good").length} to look at`}
+                    </div>
+                  </div>
+                  <Stat emo="💸" label={<Term k="fer">{zh ? "平均開支比率" : "Avg FER"}</Term>} value={result.fer != null ? `${result.fer.toFixed(2)}%` : "—"} />
+                  <Stat emo="⚖️" label={<Term k="risk">{zh ? "平均風險級別" : "Avg risk"}</Term>} value={result.riskClass != null ? result.riskClass.toFixed(1) : "—"} />
+                  <Stat emo="📈" label={zh ? "股票比重（估計）" : "Equity (est.)"} value={`${Math.round(result.equityShare * 100)}%`} />
                 </div>
                 <div className="mt-3">
                   <p className="mb-1 text-xs text-muted">{zh ? "地區分佈" : "By market"}</p>
@@ -492,8 +506,11 @@ function CheckupPage() {
                 <Card key={item.key} className={LIGHT[item.light].cls}>
                   <div className="mb-1 flex items-center gap-2">
                     <span className={cn("size-2.5 shrink-0 rounded-full", LIGHT[item.light].dot)} aria-hidden />
-                    <h3 className="font-display text-lg">{zh ? item.titleZh : item.titleEn}</h3>
-                    <span className="ml-auto text-xs font-medium text-muted">{zh ? LIGHT[item.light].zh : LIGHT[item.light].en}</span>
+                    <h3 className="font-display text-lg">
+                      {ITEM_EMO[item.key] ? `${ITEM_EMO[item.key]} ` : ""}
+                      {zh ? item.titleZh : item.titleEn}
+                    </h3>
+                    <span className={cn("mk-rate ml-auto", LIGHT[item.light].pill)}>{zh ? LIGHT[item.light].zh : LIGHT[item.light].en}</span>
                   </div>
                   <p className="text-sm text-fg">{zh ? item.bodyZh : item.bodyEn}</p>
                   {item.ideas?.length && item.light !== "good" ? (
@@ -608,11 +625,14 @@ function CheckupPage() {
   );
 }
 
-function Stat({ label, value }: { label: React.ReactNode; value: string }) {
+function Stat({ label, value, emo }: { label: React.ReactNode; value: string; emo?: string }) {
   return (
-    <div className="rounded-lg bg-tint-sky px-2 py-2">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="font-mono text-lg tabular-nums">{value}</p>
+    <div className="mk-kpi mk-cat-7">
+      <div className="mk-kpi-t">
+        {emo ? `${emo} ` : ""}
+        {label}
+      </div>
+      <div className="mk-kpi-v">{value}</div>
     </div>
   );
 }
