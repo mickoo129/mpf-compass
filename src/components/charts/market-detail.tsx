@@ -98,13 +98,12 @@ export function MarketDetail({ quote, zh, onClose }: { quote: MarketQuote | null
               </p>
             ) : null}
 
-            <div className="mt-3 inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-black/5 p-1" role="tablist" aria-label={zh ? "時段" : "Range"}>
+            <div className="mt-3 inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-black/5 p-1" role="group" aria-label={zh ? "時段" : "Range"}>
               {CHART_RANGES.map((r) => (
                 <button
                   key={r}
                   type="button"
-                  role="tab"
-                  aria-selected={range === r}
+                  aria-pressed={range === r}
                   onClick={() => setRange(r)}
                   className={cn(
                     "h-9 shrink-0 rounded-md px-2.5 text-xs whitespace-nowrap",

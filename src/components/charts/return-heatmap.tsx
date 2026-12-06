@@ -88,13 +88,12 @@ export function ReturnHeatmap({ zh }: { zh: boolean }) {
               : `Each cell is the median return of that group in that year. Green rose, red fell; switch to rank colouring to see who led each year. No group leads every year. 1Y to ${catalogMeta.asOf}.`}
           </p>
         </div>
-        <div className="flex shrink-0 rounded-md border border-border p-0.5 text-xs" role="tablist">
+        <div className="flex shrink-0 rounded-md border border-border p-0.5 text-xs" role="group">
           {(["value", "rank"] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
-              role="tab"
-              aria-selected={mode === m}
+              aria-pressed={mode === m}
               onClick={() => setMode(m)}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",

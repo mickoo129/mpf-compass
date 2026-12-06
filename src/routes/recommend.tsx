@@ -311,6 +311,7 @@ function RecommendPage() {
               <div className="mt-4">
                 <Label>{zh ? "你現在的計劃（只在這個計劃選基金）" : "Current scheme (funds from this scheme only)"}</Label>
                 <select
+                  aria-label={zh ? "計劃" : "Scheme"}
                   className="mt-2 h-11 w-full min-w-0 max-w-full truncate rounded-md bg-white px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none [color-scheme:light]"
                   value={profile.schemeEn ?? ""}
                   onChange={(e) => setProfile({ schemeEn: e.target.value || null })}
@@ -330,6 +331,7 @@ function RecommendPage() {
               <div className="mt-4">
                 <Label>{zh ? "只在這個計劃選基金（可以不選）" : "Limit to one scheme (optional)"}</Label>
                 <select
+                  aria-label={zh ? "計劃" : "Scheme"}
                   className="mt-2 h-11 w-full min-w-0 max-w-full truncate rounded-md bg-white px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none [color-scheme:light]"
                   value={profile.schemeEn ?? ""}
                   onChange={(e) => setProfile({ schemeEn: e.target.value || null })}
