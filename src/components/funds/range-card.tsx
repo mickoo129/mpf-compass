@@ -71,13 +71,12 @@ export function RangeCard({
               : "Not a forecast: how every past window of the same length actually turned out."}
           </p>
         </div>
-        <div className="flex shrink-0 rounded-md border border-border p-0.5 text-xs print:hidden" role="tablist">
+        <div className="flex shrink-0 rounded-md border border-border p-0.5 text-xs print:hidden" role="group">
           {WINDOWS.map((w) => (
             <button
               key={w.months}
               type="button"
-              role="tab"
-              aria-selected={months === w.months}
+              aria-pressed={months === w.months}
               onClick={() => setMonths(w.months)}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",

@@ -362,6 +362,7 @@ function FundsPage() {
         </div>
         <div className={cn("contents", !showFilters && "max-sm:hidden")}>
         <select
+          aria-label={zh ? "基金類別" : "Fund category"}
           value={cat}
           onChange={(e) => setCat(e.target.value as FundCategory | "all")}
           className="h-11 w-full min-w-0 rounded-md bg-card px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none"
@@ -374,6 +375,7 @@ function FundsPage() {
           ))}
         </select>
         <select
+          aria-label={zh ? "投資地區" : "Region"}
           value={region}
           onChange={(e) => setRegion(e.target.value as RegionId | "all")}
           className="h-11 w-full min-w-0 rounded-md bg-card px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none"
@@ -386,6 +388,7 @@ function FundsPage() {
           ))}
         </select>
         <select
+          aria-label={zh ? "主題" : "Theme"}
           value={theme}
           onChange={(e) => setTheme(e.target.value as ThemeId | "all")}
           className="h-11 w-full min-w-0 rounded-md bg-card px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none"
@@ -398,6 +401,7 @@ function FundsPage() {
           ))}
         </select>
         <select
+          aria-label={zh ? "受託人" : "Trustee"}
           value={provider}
           onChange={(e) => {
             setProvider(e.target.value);
@@ -419,6 +423,7 @@ function FundsPage() {
           </div>
         ) : (
           <select
+            aria-label={zh ? "計劃" : "Scheme"}
             value={schemeValue}
             onChange={(e) => setScheme(e.target.value)}
             className="h-11 w-full min-w-0 rounded-md bg-card px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none sm:col-span-2 lg:col-span-4"
@@ -463,7 +468,9 @@ function FundsPage() {
               <th className="px-3 py-3">{header("retSince", zh ? "成立" : "Since")}</th>
               <th className="px-3 py-3">{header("y2025", "2025")}</th>
               <th className="px-3 py-3">{header("aumM", zh ? "規模" : "AUM")}</th>
-              <th className="px-3 py-3" />
+              <th className="px-3 py-3">
+                <span className="sr-only">{zh ? "加入比較" : "Compare"}</span>
+              </th>
             </tr>
           </thead>
           <tbody>

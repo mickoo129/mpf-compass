@@ -236,6 +236,7 @@ function CheckupPage() {
               {zh ? "不肯定？可以在「積金易」App 或周年權益報表看到。" : "Not sure? Check the eMPF app or your annual benefit statement."}
             </p>
             <select
+              aria-label={zh ? "你現在的計劃" : "Your scheme"}
               className="h-11 w-full min-w-0 max-w-full truncate rounded-md bg-white px-3 text-sm text-fg border border-border focus:border-primary focus:outline-none [color-scheme:light]"
               value={scheme}
               onChange={(e) => pickScheme(e.target.value)}
@@ -254,13 +255,12 @@ function CheckupPage() {
               <span className="print:hidden">{zh ? (byAmount ? "2. 你持有的基金和金額" : "2. 你持有的基金及比例") : "2. Your funds and split"}</span>
               <span className="hidden print:inline">{zh ? "持有基金" : "Holdings"}</span>
             </h2>
-            <div className="mb-2 inline-flex rounded-lg bg-black/5 p-1 text-sm print:hidden" role="tablist" aria-label={zh ? "輸入方式" : "Enter by"}>
+            <div className="mb-2 inline-flex rounded-lg bg-black/5 p-1 text-sm print:hidden" role="group" aria-label={zh ? "輸入方式" : "Enter by"}>
               {([false, true] as const).map((amounts) => (
                 <button
                   key={String(amounts)}
                   type="button"
-                  role="tab"
-                  aria-selected={byAmount === amounts}
+                  aria-pressed={byAmount === amounts}
                   onClick={() => switchMode(amounts)}
                   className={cn(
                     "h-9 rounded-md px-3 whitespace-nowrap",

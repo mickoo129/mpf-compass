@@ -120,7 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div ref={pageRef} className="mk-page flex min-h-dvh flex-col" style={pageVars}>
       <header ref={headRef} className="mk-header">
         <div className="mk-wrap mk-bar">
-          <Link to="/" className="mk-title" aria-label={locale === "zh" ? "返回首頁" : "Home"}>
+          <Link to="/" className="mk-title" title={locale === "zh" ? "返回首頁" : "Home"}>
             <img className="mk-logo" src="/favicon.svg" alt="" width={32} height={32} />
             <span className="mk-name">
               {copy.app.zh}
