@@ -249,7 +249,7 @@ function FundDetail() {
                   key={p}
                   type="button"
                   onClick={() => setPeerPeriod(p)}
-                  className={`h-8 rounded-md px-2 text-xs ${peerPeriod === p ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border"}`}
+                  className={`h-8 rounded-md px-2 text-xs ${peerPeriod === p ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border"}`}
                 >
                   {zh ? PERIOD_LABEL[p].zh : PERIOD_LABEL[p].en}
                 </button>

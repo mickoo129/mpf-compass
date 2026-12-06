@@ -81,7 +81,7 @@ export function RangeCard({
               onClick={() => setMonths(w.months)}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",
-                months === w.months ? "bg-primary text-primary-fg" : "text-muted hover:text-fg",
+                months === w.months ? "bg-primary-fill text-primary-fg" : "text-muted hover:text-fg",
               )}
             >
               {zh ? w.zh : w.en}

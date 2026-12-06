@@ -98,7 +98,7 @@ export function ReturnHeatmap({ zh }: { zh: boolean }) {
               onClick={() => setMode(m)}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",
-                mode === m ? "bg-primary text-primary-fg" : "text-muted hover:text-fg",
+                mode === m ? "bg-primary-fill text-primary-fg" : "text-muted hover:text-fg",
               )}
             >
               {m === "rank" ? (zh ? "按同年排名著色" : "Colour by rank") : zh ? "按升跌幅著色" : "Colour by return"}

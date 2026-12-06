@@ -331,7 +331,7 @@ function ComparePage() {
                         onClick={() => toggle(f.id)}
                         className={cn(
                           "rounded-md px-2 py-1 text-xs",
-                          pinned ? "bg-primary text-primary-fg" : "bg-white text-muted ring-1 ring-border",
+                          pinned ? "bg-primary-fill text-primary-fg" : "bg-white text-muted ring-1 ring-border",
                         )}
                       >
                         {pinned ? (zh ? "已選" : "Pinned") : zh ? "比較" : "Pin"}

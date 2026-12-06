@@ -513,7 +513,7 @@ function FundsPage() {
                 disabled={!compared && compareIds.length >= 4}
                 className={cn(
                   "hidden h-9 shrink-0 rounded-md px-3 text-xs font-medium ring-1 sm:inline-flex sm:items-center",
-                  compared ? "bg-primary text-white ring-primary" : "text-primary ring-border disabled:opacity-40",
+                  compared ? "bg-primary-fill text-white ring-primary" : "text-primary ring-border disabled:opacity-40",
                 )}
               >
                 {compared ? (zh ? "已加入" : "Added") : zh ? "比較" : "Compare"}

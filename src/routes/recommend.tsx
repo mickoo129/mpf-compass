@@ -371,7 +371,7 @@ function RecommendPage() {
                   onClick={() => setProfile({ goal: g })}
                   className={cn(
                     "rounded-lg px-3 py-2.5 text-left transition-colors",
-                    profile.goal === g ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border hover:bg-tint-sky",
+                    profile.goal === g ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border hover:bg-tint-sky",
                   )}
                 >
                   <p className="text-sm font-medium">{zh ? GOAL_COPY[g].zh : GOAL_COPY[g].en}</p>
@@ -397,7 +397,7 @@ function RecommendPage() {
                     onClick={() => setProfile({ switchHorizon: h })}
                     className={cn(
                       "h-11 rounded-md text-xs sm:text-sm",
-                      horizon === h ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border",
+                      horizon === h ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border",
                     )}
                   >
                     {zh ? HORIZON_COPY[h].zh : HORIZON_COPY[h].en}
@@ -432,7 +432,7 @@ function RecommendPage() {
                     onClick={() => setProfile({ mixSize: n })}
                     className={cn(
                       "h-11 rounded-md text-xs sm:text-sm",
-                      mixSize === n ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border",
+                      mixSize === n ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border",
                     )}
                   >
                     {zh ? MIX_SIZE_COPY[n].zh : MIX_SIZE_COPY[n].en}
@@ -455,7 +455,7 @@ function RecommendPage() {
                     onClick={() => setProfile({ reviewEvery: r })}
                     className={cn(
                       "h-11 rounded-md text-xs sm:text-sm",
-                      reviewEvery === r ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border",
+                      reviewEvery === r ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border",
                     )}
                   >
                     {zh ? REVIEW_COPY[r].zh : REVIEW_COPY[r].en}
@@ -841,7 +841,7 @@ function Choice({
     <button
       type="button"
       onClick={onClick}
-      className={cn("rounded-lg px-3 py-2.5 text-left", active ? "bg-primary text-primary-fg" : "bg-white ring-1 ring-border")}
+      className={cn("rounded-lg px-3 py-2.5 text-left", active ? "bg-primary-fill text-primary-fg" : "bg-white ring-1 ring-border")}
     >
       <p className="text-sm font-medium">{title}</p>
       <p className={cn("text-xs", active ? "text-primary-fg/75" : "text-muted")}>{sub}</p>
