@@ -146,7 +146,9 @@ function FundDetail() {
           <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-border text-xs text-muted">
-                <th className="py-2 pr-2 text-left font-medium" />
+                <th className="py-2 pr-2 text-left font-medium">
+                  <span className="sr-only">{zh ? "項目" : "Item"}</span>
+                </th>
                 {periods.map(([p]) => (
                   <th key={p} className="py-2 pl-1 text-right font-medium whitespace-nowrap">
                     {zh ? (p === "retSince" ? "成立" : PERIOD_LABEL[p].zh) : PERIOD_LABEL[p].en}

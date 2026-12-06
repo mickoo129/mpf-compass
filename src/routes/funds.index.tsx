@@ -468,7 +468,9 @@ function FundsPage() {
               <th className="px-3 py-3">{header("retSince", zh ? "成立" : "Since")}</th>
               <th className="px-3 py-3">{header("y2025", "2025")}</th>
               <th className="px-3 py-3">{header("aumM", zh ? "規模" : "AUM")}</th>
-              <th className="px-3 py-3" />
+              <th className="px-3 py-3">
+                <span className="sr-only">{zh ? "加入比較" : "Compare"}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
