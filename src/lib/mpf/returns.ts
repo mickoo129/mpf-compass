@@ -31,8 +31,8 @@ export const PERIOD_LABEL: Record<AnnPeriod, { zh: string; en: string }> = {
 };
 
 export const MPFA_PERIOD_NOTE = {
-  zh: "積金局基金平台公布年化／累積：1年、5年、10年、成立至今，以及曆年 2021–2025（截至 2026 年 10 月 31 日）。沒有官方 1個月、3個月、半年、年初至今或滾動 3年。「2023–25」是 2023、2024、2025 三個曆年回報複利推算的年化數字，計到 2025 年 12 月 31 日，和其他欄的截數日不同。",
-  en: "MPFA publishes annualized/cumulative 1Y, 5Y, 10Y, since launch, and calendar 2021–2025 (as of 2026-10-31). No official 1M, 3M, 6M, YTD, or trailing 3Y. “2023–25” is the annualized compound of calendar 2023–2025, through 31 Dec 2025.",
+  zh: "積金局基金平台公布年化／累積：1年、5年、10年、成立至今，以及曆年 2021–2025（截至 2026 年 11 月 30 日）。沒有官方 1個月、3個月、半年、年初至今或滾動 3年。「2023–25」是 2023、2024、2025 三個曆年回報複利推算的年化數字，計到 2025 年 12 月 31 日，和其他欄的截數日不同。",
+  en: "MPFA publishes annualized/cumulative 1Y, 5Y, 10Y, since launch, and calendar 2021–2025 (as of 2026-11-30). No official 1M, 3M, 6M, YTD, or trailing 3Y. “2023–25” is the annualized compound of calendar 2023–2025, through 31 Dec 2025.",
 };
 
 export function calendar3yAnn(fund: Fund): number | null {
