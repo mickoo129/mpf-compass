@@ -25,7 +25,7 @@ import { Term } from "@/components/ui/term";
 import { FeeAmount } from "@/components/funds/fee-card";
 import { mixFer } from "@/lib/mpf/fees";
 import { estimateSince, levelsFrom } from "@/lib/mpf/review";
-import { fundById } from "@/lib/mpf/catalog";
+import { fundById, asOfZh } from "@/lib/mpf/catalog";
 import type { SavedMix } from "@/lib/mpf/types";
 import { catalogMeta, uniqueSchemes } from "@/lib/mpf/catalog";
 import { fmtAxisHkd, fmtHkd, fmtPctPlain } from "@/lib/mpf/format";
@@ -735,7 +735,7 @@ function RecommendPage() {
         </p>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
             <li>{zh ? "你：目標、打算多久之後再看、你的計劃有甚麼基金可以選。" : "You: goal, switch window, and the scheme menu you can actually use."}</li>
-          <li>{zh ? `積金局（截至 ${catalogMeta.asOf}）：收費、風險級別、五年同類表現，用來看基金收費高不高、風險合適不合適、在同類內有沒有落後。` : `MPFA (as of ${catalogMeta.asOf}): fees, risk class, 5-year peer standing — whether a fund is costly, too risky, or lagging its group.`}</li>
+          <li>{zh ? `積金局（截至 ${asOfZh}）：收費、風險級別、五年同類表現，用來看基金收費高不高、風險合適不合適、在同類內有沒有落後。` : `MPFA (as of ${catalogMeta.asOf}): fees, risk class, 5-year peer standing — whether a fund is costly, too risky, or lagging its group.`}</li>
           <li>{zh ? "Yahoo 指數（每次開頁更新）：現在債券息率、指數離一年高位多遠、有沒有升得太急，用來微調比例，不會當過去半年就是將來。" : "Yahoo indices (refresh on load): starting yield, 52-week stretch, overheat — a tilt, not “past = future”."}</li>
         </ol>
       </div>

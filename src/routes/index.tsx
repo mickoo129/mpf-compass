@@ -22,6 +22,7 @@ import {
   SLEEVE_LABEL,
   sleeveStats,
   uniqueSchemes,
+  asOfZh,
 } from "@/lib/mpf/catalog";
 import { fmtAum, fmtBp, fmtNum, fmtPct, retClass } from "@/lib/mpf/format";
 import { MPFA_PERIOD_NOTE, PERIOD_LABEL, type MedianPeriod } from "@/lib/mpf/returns";
@@ -80,7 +81,7 @@ function Home() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-canvas-muted sm:text-base">
           {zh
-            ? `全港 ${catalogMeta.fundCount} 隻成分基金、${catalogMeta.schemeCount} 個計劃，收費、回報、風險一起比。數字截至 ${catalogMeta.asOf}。`
+            ? `全港 ${catalogMeta.fundCount} 隻成分基金、${catalogMeta.schemeCount} 個計劃，收費、回報、風險一起比。數字截至 ${asOfZh}。`
             : `${catalogMeta.fundCount} funds across ${catalogMeta.schemeCount} schemes. Figures as of ${catalogMeta.asOf}.`}
         </p>
         <form

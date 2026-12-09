@@ -5,6 +5,9 @@ import { annReturn, calendar3yAnn, MEDIAN_PERIODS, type AnnPeriod, type MedianPe
 const file = raw as CatalogFile;
 
 export const catalogMeta: CatalogMeta = file.meta;
+/** 中文日期「2026 年 10 月 31 日」（MKPA 標準：數字同中文之間留空格） */
+export const zhDate = (iso: string) => iso.replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, (_, y, m, d) => `${y} 年 ${Number(m)} 月 ${Number(d)} 日`);
+export const asOfZh = zhDate(catalogMeta.asOf);
 export const allFunds: Fund[] = file.funds;
 
 export const CATEGORY_ORDER: FundCategory[] = [

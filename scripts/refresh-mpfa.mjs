@@ -359,7 +359,8 @@ async function main() {
 
   let returns = readFileSync(RETURNS_PATH, "utf8");
   // 只改第一個「截至」日期（積金局截數日）；「2023–25」嗰句寫死 2025 年 12 月 31 日，唔好俾佢改走
-  returns = returns.replace(/截至 \d{4}-\d{2}-\d{2}/, `截至 ${asOf}`);
+  const zhPretty = asOf.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${y} 年 ${Number(m)} 月 ${Number(d)} 日`);
+  returns = returns.replace(/截至 (\d{4}-\d{2}-\d{2}|\d{4} 年 \d{1,2} 月 \d{1,2} 日)/, `截至 ${zhPretty}`);
   returns = returns.replace(/as of \d{4}-\d{2}-\d{2}/, `as of ${asOf}`);
   writeFileSync(RETURNS_PATH, returns);
 }

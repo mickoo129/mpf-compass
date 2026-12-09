@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card } from "@/components/ui/card";
-import { catalogMeta, categoryCalendarPaths, sleeveCalendarPaths, type PathSeries } from "@/lib/mpf/catalog";
+import { catalogMeta, categoryCalendarPaths, sleeveCalendarPaths, type PathSeries, asOfZh } from "@/lib/mpf/catalog";
 import { ReturnCell } from "@/components/funds/return-cell";
 import { cn } from "@/lib/utils";
 
@@ -185,7 +185,7 @@ export function CategoryPathChart({ zh }: { zh: boolean }) {
         </table>
         <p className="mt-2 text-xs leading-relaxed text-subtle">
           {zh
-            ? `5 年、10 年、成立至今：積金局年化中位，截至 ${catalogMeta.asOf}。沒有官方「年初至今」。成立至今每檔起步日不同。`
+            ? `5 年、10 年、成立至今：積金局年化中位，截至 ${asOfZh}。沒有官方「年初至今」。成立至今每檔起步日不同。`
             : `5Y, 10Y and since launch: official annualized medians as of ${catalogMeta.asOf}. No official YTD. Since-launch start dates differ by fund.`}
         </p>
       </div>

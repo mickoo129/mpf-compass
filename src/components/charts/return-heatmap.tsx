@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { allFunds, CAL_YEARS, catalogMeta, median, SLEEVE_LABEL } from "@/lib/mpf/catalog";
+import { allFunds, CAL_YEARS, catalogMeta, median, SLEEVE_LABEL, asOfZh } from "@/lib/mpf/catalog";
 import { fmtPct } from "@/lib/mpf/format";
 import type { Fund } from "@/lib/mpf/types";
 import { cn } from "@/lib/utils";
@@ -84,7 +84,7 @@ export function ReturnHeatmap({ zh }: { zh: boolean }) {
           <h2 className="font-display text-xl">{zh ? "同期比較：哪類好、哪類差" : "Same period: who led, who lagged"}</h2>
           <p className="mt-1 text-xs text-muted">
             {zh
-              ? `每格是該類基金在該年的中位數回報（排在中間那隻）。綠色是升、紅色是跌，顏色越深幅度越大；選「按同年排名著色」就看同一年哪類領先。沒有一類年年領先。近1年截至 ${catalogMeta.asOf}。`
+              ? `每格是該類基金在該年的中位數回報（排在中間那隻）。綠色是升、紅色是跌，顏色越深幅度越大；選「按同年排名著色」就看同一年哪類領先。沒有一類年年領先。近 1 年截至 ${asOfZh}。`
               : `Each cell is the median return of that group in that year. Green rose, red fell; switch to rank colouring to see who led each year. No group leads every year. 1Y to ${catalogMeta.asOf}.`}
           </p>
         </div>

@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ReturnCell } from "@/components/funds/return-cell";
-import { TAG_ZH, allFunds, catalogMeta, fundById, peerRank, peerRankBy, SLEEVE_LABEL } from "@/lib/mpf/catalog";
+import { TAG_ZH, allFunds, catalogMeta, fundById, peerRank, peerRankBy, SLEEVE_LABEL, asOfZh } from "@/lib/mpf/catalog";
 import { fmtAum, fmtPct, fmtPctPlain } from "@/lib/mpf/format";
 import { RangeCard } from "@/components/funds/range-card";
 import { Term } from "@/components/ui/term";
@@ -139,7 +139,7 @@ function FundDetail() {
       <Card className="mb-8">
         <h2 className="mb-1 font-display text-lg">{zh ? "回報時段" : "Return periods"}</h2>
         <p className="mb-2 text-xs text-subtle">
-          {zh ? `積金局數字，截至 ${catalogMeta.asOf}。` : `MPFA figures as of ${catalogMeta.asOf}.`}
+          {zh ? `積金局數字，截至 ${asOfZh}。` : `MPFA figures as of ${catalogMeta.asOf}.`}
         </p>
         {/* 小表限闊，闊螢幕不用由左看到最右 */}
         <div className="max-w-2xl overflow-x-auto">

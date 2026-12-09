@@ -24,6 +24,7 @@ import {
   uniqueSchemes,
   type RegionId,
   type ThemeId,
+  asOfZh,
 } from "@/lib/mpf/catalog";
 import { fmtAum, fmtPctPlain } from "@/lib/mpf/format";
 import { annReturn, calendar3yAnn } from "@/lib/mpf/returns";
@@ -556,7 +557,7 @@ function FundsPage() {
       ) : null}
       <p className="mt-3 text-xs text-canvas-muted">
         {zh
-          ? `回報為積金局年化數字（截至 ${catalogMeta.asOf}）。「3年」由 2023–2025 曆年複利推算，並非官方滾動三年。平台沒有 1個月／3個月／半年／YTD。`
+          ? `回報為積金局年化數字（截至 ${asOfZh}）。「3年」由 2023–2025 曆年複利推算，並非官方滾動三年。平台沒有 1個月／3個月／半年／YTD。`
           : `Returns are MPFA annualized figures as of ${catalogMeta.asOf}. “3Y” is compounded from calendar 2023–2025, not an official trailing 3Y. No 1M/3M/6M/YTD on the platform.`}
       </p>
     </div>

@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { copy, t } from "@/lib/i18n";
-import { catalogMeta } from "@/lib/mpf/catalog";
+import { catalogMeta, asOfZh } from "@/lib/mpf/catalog";
 import { useAppStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
@@ -214,11 +214,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="mk-footer-dark border-t border-white/10 bg-[#0E5E57]">
         <div className="mk-wrap py-6">
           <p className="w-full text-xs leading-relaxed text-canvas-muted">
-            {t(locale, copy.disclaimer).replaceAll("{asOf}", catalogMeta.asOf)}
+            {t(locale, copy.disclaimer).replaceAll("{asOf}", locale === "zh" ? asOfZh : catalogMeta.asOf)}
           </p>
           <p className="mt-2 text-xs text-canvas-muted">
             {locale === "zh"
-              ? `基金數據截至 ${catalogMeta.asOf}（積金局每月更新）· ${catalogMeta.fundCount} 隻基金 · ${catalogMeta.schemeCount} 個計劃`
+              ? `基金數據截至 ${asOfZh}（積金局每月更新）· ${catalogMeta.fundCount} 隻基金 · ${catalogMeta.schemeCount} 個計劃`
               : `MPFA data as of ${catalogMeta.asOf} (monthly) · ${catalogMeta.fundCount} funds · ${catalogMeta.schemeCount} schemes`}
           </p>
           <ResetButton className="mt-3 print:hidden bg-white/5 text-canvas-muted ring-white/15 hover:bg-white/10 hover:text-white" />
@@ -273,7 +273,7 @@ export function AsOfLine({ zh }: { zh: boolean }) {
   return (
     <p className="mb-5 w-full text-xs leading-relaxed text-canvas-muted">
       {zh
-        ? `基金數據截至 ${catalogMeta.asOf}（積金局每月公布一次，截至${nextSnapshotLabel(catalogMeta.asOf, true)}的數字一出，網站會自動更新）。市場指數即時更新。`
+        ? `基金數據截至 ${asOfZh}（積金局每月公布一次，截至${nextSnapshotLabel(catalogMeta.asOf, true)}的數字一出，網站會自動更新）。市場指數即時更新。`
         : `Fund data as of ${catalogMeta.asOf} (MPFA publishes monthly; the site updates automatically when the ${nextSnapshotLabel(catalogMeta.asOf, false)} figures appear). Market indices are live.`}
     </p>
   );
@@ -313,7 +313,7 @@ function StaleNotice({ zh }: { zh: boolean }) {
   return (
     <p className="mb-4 rounded-lg border border-[#F1D9A6] bg-[#FFF5DC] px-3 py-2 text-sm font-medium text-[#8A5B00] print:hidden">
       {zh
-        ? `基金數據截至 ${catalogMeta.asOf}，已超過 ${days} 日未更新，可能未反映最新數字，請以積金局基金平台為準。`
+        ? `基金數據截至 ${asOfZh}，已超過 ${days} 日未更新，可能未反映最新數字，請以積金局基金平台為準。`
         : `Fund data is as of ${catalogMeta.asOf}, more than ${days} days old. Please check the MPFA Fund Platform for the latest figures.`}
     </p>
   );
