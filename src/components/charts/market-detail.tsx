@@ -1,3 +1,4 @@
+import { zhDateTime } from "@/lib/mpf/catalog";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -47,12 +48,7 @@ function fmtTick(t: number, range: ChartRange): string {
 }
 
 function fmtFull(t: number, range: ChartRange): string {
-  const d = new Date(t * 1000);
-  const date = d.toLocaleDateString("zh-HK", { timeZone: HK_TZ, year: "numeric", month: "numeric", day: "numeric" });
-  if (range === "1d" || range === "5d") {
-    return `${date} ${d.toLocaleTimeString("zh-HK", { timeZone: HK_TZ, hour: "2-digit", minute: "2-digit", hour12: false })}`;
-  }
-  return date;
+  return zhDateTime(t * 1000, range === "1d" || range === "5d");
 }
 
 function fmtLevel(symbol: string, v: number | null | undefined): string {
@@ -138,13 +134,13 @@ export function MarketDetail({ quote, zh, onClose }: { quote: MarketQuote | null
                       scale="time"
                       domain={["dataMin", "dataMax"]}
                       tickCount={5}
-                      tick={{ fontSize: 11, fill: "var(--color-muted)" }}
+                      tick={{ fontSize: 12, fill: "var(--color-muted)" }}
                       tickFormatter={(t: number) => fmtTick(t, range)}
                     />
                     <YAxis
                       width={52}
                       domain={["auto", "auto"]}
-                      tick={{ fontSize: 11, fill: "var(--color-muted)" }}
+                      tick={{ fontSize: 12, fill: "var(--color-muted)" }}
                       tickFormatter={(v: number) => (quote.symbol === "^TNX" ? v.toFixed(2) : fmtNum(v, 0))}
                     />
                     <Tooltip

@@ -8,6 +8,16 @@ export const catalogMeta: CatalogMeta = file.meta;
 /** 中文日期「2026 年 10 月 31 日」（MKPA 標準：數字同中文之間留空格） */
 export const zhDate = (iso: string) => iso.replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, (_, y, m, d) => `${y} 年 ${Number(m)} 月 ${Number(d)} 日`);
 export const asOfZh = zhDate(catalogMeta.asOf);
+/** 香港時間「2026 年 12 月 9 日 22:17」（MKPA 標準：數字同中文之間留空格） */
+export function zhDateTime(ms: number, withTime = true): string {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(new Date(ms))
+      .map((x) => [x.type, x.value]),
+  );
+  const d = `${p.year} 年 ${Number(p.month)} 月 ${Number(p.day)} 日`;
+  return withTime ? `${d} ${p.hour === "24" ? "00" : p.hour}:${p.minute}` : d;
+}
 export const allFunds: Fund[] = file.funds;
 
 export const CATEGORY_ORDER: FundCategory[] = [

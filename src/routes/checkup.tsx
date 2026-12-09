@@ -312,7 +312,7 @@ function CheckupPage() {
                             className="pl-6 text-right"
                             onChange={(v) => update(rows.map((x, j) => (j === i ? { ...x, amt: v } : x)))}
                           />
-                          <span className="absolute -bottom-4 right-1 text-[11px] text-subtle">
+                          <span className="absolute -bottom-4 right-1 text-xs text-subtle">
                             {amtTotal > 0 && r.amt > 0 ? `${((r.amt / amtTotal) * 100).toFixed(0)}%` : ""}
                           </span>
                         </span>

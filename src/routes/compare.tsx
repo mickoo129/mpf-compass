@@ -409,7 +409,7 @@ function CustomCompare({
             <BarChart data={chart} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
               <CartesianGrid stroke="var(--color-border)" vertical={false} />
               <XAxis dataKey="key" tick={{ fontSize: 12, fill: "var(--color-muted)" }} />
-              <YAxis width={40} tick={{ fontSize: 11, fill: "var(--color-subtle)" }} tickFormatter={(v: number) => `${v}%`} />
+              <YAxis width={40} tick={{ fontSize: 12, fill: "var(--color-subtle)" }} tickFormatter={(v: number) => `${v}%`} />
               <Tooltip
                 formatter={(v: number, name: string) => [`${v > 0 ? "+" : ""}${v.toFixed(2)}%`, name]}
                 contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)" }}

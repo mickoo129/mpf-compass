@@ -23,6 +23,7 @@ import {
   sleeveStats,
   uniqueSchemes,
   asOfZh,
+  zhDateTime,
 } from "@/lib/mpf/catalog";
 import { fmtAum, fmtBp, fmtNum, fmtPct, retClass } from "@/lib/mpf/format";
 import { MPFA_PERIOD_NOTE, PERIOD_LABEL, type MedianPeriod } from "@/lib/mpf/returns";
@@ -167,8 +168,8 @@ function Home() {
                 : "Yahoo indices, refresh on load. Not MPFA NAVs and not the official returns above. Tap one for its chart and related funds."}
             </p>
           </div>
-          <p className="font-mono text-xs text-canvas-muted">
-            {markets.data ? new Date(markets.data.fetchedAt).toLocaleString("zh-HK", { hour12: false }) : "—"}
+          <p className="text-xs text-canvas-muted">
+            {markets.data ? (zh ? zhDateTime(new Date(markets.data.fetchedAt).getTime()) : new Date(markets.data.fetchedAt).toLocaleString("en-HK", { timeZone: "Asia/Hong_Kong", hour12: false })) : "—"}
           </p>
         </div>
         {markets.isLoading ? (

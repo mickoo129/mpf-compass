@@ -66,7 +66,7 @@ export function YearVsPeers({ fund, zh, className }: { fund: Fund; zh: boolean; 
           <BarChart data={data} margin={{ left: 0, right: 4, top: 8, bottom: 0 }} barGap={2}>
             <CartesianGrid stroke="var(--color-border)" vertical={false} />
             <XAxis dataKey="year" tick={{ fontSize: 12, fill: "var(--color-muted)" }} tickLine={false} />
-            <YAxis width={40} tick={{ fontSize: 11, fill: "var(--color-subtle)" }} tickFormatter={(v: number) => `${v}%`} />
+            <YAxis width={40} tick={{ fontSize: 12, fill: "var(--color-subtle)" }} tickFormatter={(v: number) => `${v}%`} />
             <ReferenceLine y={0} stroke="var(--color-muted)" />
             <Tooltip
               formatter={(v: number, name: string) => [pct(v), name]}

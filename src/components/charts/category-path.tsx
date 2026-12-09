@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Customized, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { endLabelSpace, endLabels } from "@/components/charts/end-labels";
 import { Card } from "@/components/ui/card";
 import { catalogMeta, categoryCalendarPaths, sleeveCalendarPaths, type PathSeries, asOfZh } from "@/lib/mpf/catalog";
 import { ReturnCell } from "@/components/funds/return-cell";
@@ -15,11 +16,15 @@ const CAT_COLORS: Record<string, string> = {
 };
 
 // MKPA 分類色盤：地區按次序；大中華用中國嘅深色；環球用中性色（7）。指數圖用返同一套。
+const DASHED = new Set(["greater-china"]);
+// 線尾標籤用短名（「美國股票」→「美國」），手機先唔會將圖壓到好窄
+const endName = (s: { zh: string; en: string }, zh: boolean) => (zh ? s.zh.replace(/股票$/, "") : s.en.replace(/ equity$/i, ""));
+
 export const SLEEVE_COLORS: Record<string, string> = {
   us: "#3072D4",
   hk: "#D86F35",
   china: "#953CB3",
-  "greater-china": "#682A7D",
+  "greater-china": "#953CB3", // 同中國一樣紫色，用虛線分（唔好加第 9 隻色）
   asia: "#158E92",
   europe: "#CD486B",
   japan: "#C29323",
@@ -114,14 +119,14 @@ export function CategoryPathChart({ zh }: { zh: boolean }) {
       </div>
       <div className="h-60 min-w-0 sm:h-72">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+          <LineChart data={data} margin={{ top: 8, right: endLabelSpace(series.map((s) => endName(s, zh))), left: 0, bottom: 0 }}>
             <CartesianGrid stroke="var(--color-border)" vertical={false} />
-            <XAxis dataKey="year" tick={{ fontSize: 11, fill: "var(--color-muted)" }} />
+            <XAxis dataKey="year" tick={{ fontSize: 12, fill: "var(--color-muted)" }} />
             <YAxis
               width={44}
               domain={yDomain}
               allowDataOverflow={false}
-              tick={{ fontSize: 11, fill: "var(--color-muted)" }}
+              tick={{ fontSize: 12, fill: "var(--color-muted)" }}
               tickFormatter={(v: number) => (mode === "nav" ? String(Math.round(v)) : `${v}`)}
             />
             <Tooltip
@@ -137,7 +142,7 @@ export function CategoryPathChart({ zh }: { zh: boolean }) {
                 const s = series.find((x) => x.id === id);
                 return s ? (zh ? s.zh : s.en) : id;
               }}
-              wrapperStyle={{ fontSize: 11 }}
+              wrapperStyle={{ fontSize: 12 }}
             />
             {series.map((s) => (
               <Line
@@ -146,10 +151,17 @@ export function CategoryPathChart({ zh }: { zh: boolean }) {
                 dataKey={s.id}
                 stroke={colors[s.id] ?? "#6F7377"}
                 strokeWidth={s.id === "equity" || s.id === "us" ? 2.4 : 1.7}
+                strokeDasharray={DASHED.has(s.id) ? "6 4" : undefined}
                 dot={{ r: 3 }}
                 connectNulls
               />
             ))}
+            <Customized
+              component={endLabels(
+                Object.fromEntries(series.map((s) => [s.id, endName(s, zh)])),
+                colors,
+              )}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -167,7 +179,11 @@ export function CategoryPathChart({ zh }: { zh: boolean }) {
             {series.map((s) => (
               <tr key={s.id} className="border-b border-border/60 last:border-0">
                 <td className="py-1.5 pr-3">
-                  <span className="mr-2 inline-block size-2 rounded-full" style={{ background: colors[s.id] }} />
+                  {DASHED.has(s.id) ? (
+                    <span className="mr-2 inline-block w-3 align-middle" style={{ borderTop: `2px dashed ${colors[s.id]}` }} />
+                  ) : (
+                    <span className="mr-2 inline-block size-2 rounded-full" style={{ background: colors[s.id] }} />
+                  )}
                   {zh ? s.zh : s.en}
                 </td>
                 <td className="py-1.5 px-2 text-right">

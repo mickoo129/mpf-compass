@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Customized, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { endLabelSpace, endLabels } from "@/components/charts/end-labels";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getIndexPaths } from "@/lib/server/markets";
@@ -39,15 +40,15 @@ export function IndexPathChart({ zh }: { zh: boolean }) {
       ) : (
         <div className="mt-3 h-60 min-w-0 sm:h-72">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <LineChart data={data} margin={{ top: 8, right: endLabelSpace(series.map((s) => (zh ? s.nameZh : s.nameEn))), left: 0, bottom: 0 }}>
               <CartesianGrid stroke="var(--color-border)" vertical={false} />
               <XAxis
                 dataKey="t"
-                tick={{ fontSize: 11, fill: "var(--color-muted)" }}
+                tick={{ fontSize: 12, fill: "var(--color-muted)" }}
                 interval={11}
                 tickFormatter={(v: string) => v.slice(0, 4)}
               />
-              <YAxis width={40} tick={{ fontSize: 11, fill: "var(--color-muted)" }} />
+              <YAxis width={40} tick={{ fontSize: 12, fill: "var(--color-muted)" }} />
               <Tooltip
                 formatter={(v: number, name: string) => {
                   const s = series.find((x) => x.symbol === name);
@@ -60,7 +61,7 @@ export function IndexPathChart({ zh }: { zh: boolean }) {
                   const s = series.find((x) => x.symbol === id);
                   return s ? (zh ? s.nameZh : s.nameEn) : id;
                 }}
-                wrapperStyle={{ fontSize: 11 }}
+                wrapperStyle={{ fontSize: 12 }}
               />
               {series.map((s) => (
                 <Line
@@ -73,6 +74,9 @@ export function IndexPathChart({ zh }: { zh: boolean }) {
                   connectNulls
                 />
               ))}
+              <Customized
+                component={endLabels(Object.fromEntries(series.map((s) => [s.symbol, zh ? s.nameZh : s.nameEn])), COLORS)}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>

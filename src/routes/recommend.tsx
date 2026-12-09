@@ -629,14 +629,14 @@ function RecommendPage() {
                   <CartesianGrid stroke="var(--color-border)" vertical={false} />
                   <XAxis
                     dataKey="year"
-                    tick={{ fontSize: 11, fill: "var(--color-subtle)" }}
+                    tick={{ fontSize: 12, fill: "var(--color-subtle)" }}
                     tickFormatter={(y: number) => String(profile.age + y)}
                     interval="preserveStartEnd"
                     minTickGap={24}
                   />
                   <YAxis
                     width={56}
-                    tick={{ fontSize: 11, fill: "var(--color-subtle)" }}
+                    tick={{ fontSize: 12, fill: "var(--color-subtle)" }}
                     tickFormatter={(v: number) => fmtAxisHkd(v, zh)}
                   />
                   <RTooltip
