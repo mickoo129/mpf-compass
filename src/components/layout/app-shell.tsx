@@ -9,6 +9,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ResetButton } from "@/components/layout/reset-button";
 import { cn } from "@/lib/utils";
 import { installPrintGuard } from "@/lib/print-guard";
+import { installKeepUnits } from "@/lib/keep-units";
 import { MkEcard, MkPrintHead, shareCurrent, useShareAvailable } from "@/components/layout/mk-standard";
 
 // 每個分頁一隻 MKPA 分類色（按 1→8 次序；首頁屬總覽，用宏利綠）；選中嗰粒掣用該色做底
@@ -32,6 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // 手機上導覽左右捲動：轉頁時將選中嗰粒捲入畫面中間（只郁橫向，唔會捲成頁）
   // 手機唔支援列印（iPhone 主畫面 app 模式、app 內置瀏覽器）時，撳列印改為顯示提示
   useEffect(() => installPrintGuard(), []);
+  useEffect(() => installKeepUnits(), []);
   // 頁頭高度會因闊度變（≤1279px 分頁落第二行），量返實際高度俾鎖頂嘅橫條用
   const headRef = useRef<HTMLElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
