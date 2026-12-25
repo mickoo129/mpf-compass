@@ -174,7 +174,9 @@ function categoryOf(sleeve, typeEn) {
 
 // The MPFA page is a few MB and the server sometimes drops the connection part
 // way through ("other side closed"), so a page is tried up to four times.
-async function fetchHtml(url, attempts = 4) {
+// `check` 用嚟捉「網頁收到但未載完」（例如「Please wait...」過場頁、維護頁）：
+// 唔合格都當失敗再試，4 次都唔得先停（2026 年 12 月 24 日試過一次）。
+async function fetchHtml(url, attempts = 4, check = null) {
   for (let i = 1; ; i++) {
     try {
       const res = await fetch(url, {
@@ -185,7 +187,12 @@ async function fetchHtml(url, attempts = 4) {
         signal: AbortSignal.timeout(120_000),
       });
       if (!res.ok) throw new Error(`${url} → ${res.status}`);
-      return await res.text();
+      const html = await res.text();
+      if (check) {
+        const problem = check(html);
+        if (problem) throw new Error(problem);
+      }
+      return html;
     } catch (err) {
       if (i >= attempts) throw err;
       const wait = 15_000 * i;
@@ -199,7 +206,7 @@ async function main() {
   const catalog = JSON.parse(readFileSync(FUNDS_PATH, "utf8"));
   console.log("catalog asOf", catalog.meta.asOf, "funds", catalog.funds.length);
 
-  const enHtml = await fetchHtml(EN_URL);
+  const enHtml = await fetchHtml(EN_URL, 4, (html) => (parseAsOf(html) ? null : "Could not read MPFA as-of date (page not fully loaded?)"));
   const asOf = parseAsOf(enHtml);
   if (!asOf) throw new Error("Could not read MPFA as-of date");
   console.log("platform asOf", asOf);
